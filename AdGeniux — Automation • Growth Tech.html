@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AdGeniux — Automation • Growth Tech</title>
+  <meta name="description" content="Turning clicks into customers with smart digital systems, AI workflows, custom apps, websites, martech, and 360° marketing." />
+
+  <!-- Clean SaaS Typography: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            emeraldBrand: '#007743',
+            emeraldDark: '#005C34',
+            softMint: '#F4F9F6',
+            darkSlate: '#0F1F17',
+            mutedSlate: '#475E53',
+            borderLight: '#DDE8E2',
+          },
+          fontFamily: {
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html, body {
+      font-family: 'Inter', sans-serif;
+      background-color: #FFFFFF;
+      color: #0F1F17;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    /* Exact Hosted Logo Frame — seamless blend with solid #007743 */
+    .logo-frame {
+      width: 152px;
+      height: 36px;
+      background-color: transparent;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .logo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transform: scale(1.12);
+      mix-blend-mode: lighten;
+      display: block;
+    }
+
+    /* Calm Scroll-Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Subtle Service Card Lift */
+    .service-card {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px -12px rgba(0, 118, 64, 0.14);
+      border-color: rgba(0, 118, 64, 0.45);
+    }
+
+    /* Interactive Tabs & Pills */
+    .preview-tab.active,
+    .tab-btn.active,
+    .service-pill.selected {
+      background-color: #007640;
+      color: #FFFFFF;
+      border-color: #007640;
+    }
+
+    /* Smooth Panel Fade */
+    .panel-fade {
+      animation: panelIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes panelIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-white text-darkSlate overflow-x-hidden">
+
+  <!-- ==================== 1. STICKY NAVBAR ==================== -->
+  <header class="sticky top-0 z-50 bg-emeraldBrand border-b border-white/15">
+    <div class="max-w-6xl mx-auto px-6 sm:px-8 h-[72px] flex items-center justify-between gap-6">
+      <!-- Left: Exact AdGeniux Logo -->
+      <a href="#hero" class="flex items-center shrink-0" aria-label="AdGeniux Home">
+        <div class="logo-frame">
+          <img
+            src="https://i.postimg.cc/zBY4FS2z/5C517E57-BBB8-4FEA-A9E0-8881369E08BE-photo-8F6BC992-F352-4822-9A28-6FE8B11D58C9.jpg"
+            alt="AdGeniux"
+          />
+        </div>
+      </a>
+
+      <!-- Center: Single-Line Navigation Links -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-white/90 whitespace-nowrap">
+        <a href="#services" class="hover:text-white transition-colors">Services</a>
+        <a href="#approach" class="hover:text-white transition-colors">Approach</a>
+        <a href="#connect" class="hover:text-white transition-colors">Connect</a>
+      </nav>
+
+      <!-- Right: Instagram Icon + White WhatsApp CTA + Mobile Menu Toggle -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <a
+          href="https://www.instagram.com/adgeniux?hvrq=cDdyZTIwd2FldTVk&utm_source=qr"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="AdGeniux on Instagram"
+          class="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded-lg border border-white/25 text-white hover:bg-white/15 transition-colors"
+        >
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+        </a>
+        <a
+          href="https://wa.me/919346706254?text=Hi%20AdGeniux%2C%20I%20would%20like%20to%20discuss%20a%20project."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden sm:inline-flex items-center justify-center px-4 py-2 rounded-lg bg-white text-emeraldBrand hover:bg-softMint text-sm font-semibold transition-colors whitespace-nowrap"
+        >
+          WhatsApp
+        </a>
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          class="md:hidden p-2 rounded-lg border border-white/25 text-white hover:bg-white/10 transition-colors"
+          aria-label="Toggle Menu"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-emeraldDark border-t border-white/15">
+      <div class="max-w-6xl mx-auto px-6 py-5 flex flex-col gap-3.5 text-sm font-medium text-white">
+        <a href="#services" class="mobile-link py-1 hover:text-white/80">Services</a>
+        <a href="#approach" class="mobile-link py-1 hover:text-white/80">Approach</a>
+        <a href="#connect" class="mobile-link py-1 hover:text-white/80">Connect</a>
+        <div class="pt-2 flex flex-col gap-2.5">
+          <a
+            href="https://wa.me/919346706254?text=Hi%20AdGeniux%2C%20I%20would%20like%20to%20discuss%20a%20project."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mobile-link inline-flex items-center justify-center w-full py-3 rounded-lg bg-white text-emeraldBrand font-semibold"
+          >
+            Start on WhatsApp
+          </a>
+          <a
+            href="https://www.instagram.com/adgeniux?hvrq=cDdyZTIwd2FldTVk&utm_source=qr"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mobile-link inline-flex items-center justify-center gap-2 w-full py-2.5 rounded-lg border border-white/30 text-white font-medium"
+          >
+            Follow @adgeniux
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 2. HERO SECTION ==================== -->
+  <section id="hero" class="bg-emeraldBrand text-white py-20 lg:py-24">
+    <div class="max-w-6xl mx-auto px-6 sm:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+        <!-- Left Column -->
+        <div class="lg:col-span-6 flex flex-col items-start reveal">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 border border-white/25 text-xs font-semibold tracking-wide text-white mb-6">
+            <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+            Automation • Growth Tech
+          </span>
+
+          <h1 class="font-display text-3xl sm:text-4xl lg:text-[42px] font-bold leading-[1.16] tracking-[-0.025em] text-white mb-5">
+            Turning clicks into customers with smart digital systems &amp; AI workflows.
+          </h1>
+
+          <p class="text-base sm:text-lg text-white/85 leading-relaxed mb-8 max-w-xl">
+            We design and manage custom apps, AI agents, high-converting websites, martech pipelines, and 360° marketing systems built for calm, measurable growth.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 w-full sm:w-auto">
+            <a
+              href="https://wa.me/919346706254?text=Hi%20AdGeniux%2C%20I%20would%20like%20to%20start%20a%20project."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center px-6 py-3.5 rounded-lg bg-white text-emeraldBrand hover:bg-softMint text-sm font-semibold transition-colors whitespace-nowrap"
+            >
+              Start on WhatsApp
+            </a>
+            <a
+              href="#services"
+              class="inline-flex items-center justify-center px-6 py-3.5 rounded-lg border border-white/40 text-white hover:bg-white/10 text-sm font-semibold transition-colors whitespace-nowrap"
+            >
+              View Services
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Live SaaS Mini-Preview Card -->
+        <div class="lg:col-span-6 reveal">
+          <div class="bg-white text-darkSlate rounded-2xl border border-white/20 p-6 sm:p-7 shadow-xl">
+            <!-- Header Row -->
+            <div class="flex items-center justify-between pb-4 mb-5 border-b border-borderLight">
+              <div>
+                <h2 class="font-display text-base font-bold text-darkSlate">Live System Preview</h2>
+                <p class="text-xs text-mutedSlate mt-0.5">Click a module to inspect</p>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-softMint text-emeraldBrand text-xs font-semibold">
+                <span class="w-1.5 h-1.5 rounded-full bg-emeraldBrand"></span>
+                Active
+              </span>
+            </div>
+
+            <!-- Interactive Tab Switcher -->
+            <div class="flex flex-wrap gap-2 mb-5">
+              <button
+                type="button"
+                data-preview="ai"
+                class="preview-tab active px-3.5 py-1.5 rounded-full border border-borderLight text-xs font-semibold text-darkSlate bg-white hover:border-emeraldBrand transition-colors"
+              >
+                AI Agent
+              </button>
+              <button
+                type="button"
+                data-preview="funnel"
+                class="preview-tab px-3.5 py-1.5 rounded-full border border-borderLight text-xs font-semibold text-darkSlate bg-white hover:border-emeraldBrand transition-colors"
+              >
+                Growth Funnel
+              </button>
+              <button
+                type="button"
+                data-preview="martech"
+                class="preview-tab px-3.5 py-1.5 rounded-full border border-borderLight text-xs font-semibold text-darkSlate bg-white hover:border-emeraldBrand transition-colors"
+              >
+                MarTech Sync
+              </button>
+            </div>
+
+            <!-- Dynamic Content Panel -->
+            <div id="preview-panel" class="space-y-3 panel-fade"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. SERVICES SECTION (01–06) ==================== -->
+  <section id="services" class="bg-white py-20 lg:py-24">
+    <div class="max-w-6xl mx-auto px-6 sm:px-8">
+      <!-- Centered Section Header -->
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+        <span class="text-xs font-semibold uppercase tracking-[0.16em] text-emeraldBrand">Core Services</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-darkSlate tracking-[-0.02em] mt-2.5">
+          Everything Your Brand Needs to Grow
+        </h2>
+        <p class="text-base text-mutedSlate mt-3 leading-relaxed">
+          Integrated technical engineering and digital marketing systems managed cleanly under one roof.
+        </p>
+      </div>
+
+      <!-- Equal-Height 3-Column Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- 01 -->
+        <div class="service-card h-full flex flex-col bg-white rounded-2xl border border-borderLight p-7 reveal">
+          <div class="flex items-center justify-between mb-5">
+            <div class="w-10 h-10 rounded-lg bg-softMint text-emeraldBrand flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <span class="text-xs font-bold text-emeraldBrand/80">01</span>
+          </div>
+          <h3 class="font-display text-lg font-semibold text-darkSlate mb-2.5">Mobile &amp; Web Apps</h3>
+          <p class="text-sm text-mutedSlate leading-relaxed flex-1">
+            Fast, intuitive iOS, Android, and web applications tailored to your customer bookings, commerce, and daily operations.
+          </p>
+        </div>
+
+        <!-- 02 -->
+        <div class="service-card h-full flex flex-col bg-white rounded-2xl border border-borderLight p-7 reveal">
+          <div class="flex items-center justify-between mb-5">
+            <div class="w-10 h-10 rounded-lg bg-softMint text-emeraldBrand flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+              </svg>
+            </div>
+            <span class="text-xs font-bold text-emeraldBrand/80">02</span>
+          </div>
+          <h3 class="font-display text-lg font-semibold text-darkSlate mb-2.5">AI Agents &amp; Automation</h3>
+          <p class="text-sm text-mutedSlate leading-relaxed flex-1">
+            Smart 24/7 AI assistants that reply instantly, qualify leads, send reminders, and eliminate repetitive manual work.
+          </p>
+        </div>
+
+        <!-- 03 -->
+        <div class="service-card h-full flex flex-col bg-white rounded-2xl border border-borderLight p-7 reveal">
+          <div class="flex items-center justify-between mb-5">
+            <div class="w-10 h-10 rounded-lg bg-softMint text-emeraldBrand flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <span class="text-xs font-bold text-emeraldBrand/80">03</span>
+          </div>
+          <h3 class="font-display text-lg font-semibold text-darkSlate mb-2.5">High-Converting Websites</h3>
+          <p class="text-sm text-mutedSlate leading-relaxed flex-1">
+            Clean, mobile-first websites and landing systems engineered for speed, credibility, and consistent customer enquiries.
+          </p>
+        </div>
+
+        <!-- 04 -->
+        <div class="service-card h-full flex flex-col bg-white rounded-2xl border border-borderLight p-7 reveal">
+          <div class="flex items-center justify-between mb-5">
+            <div class="w-10 h-10 rounded-lg bg-softMint text-emeraldBrand flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4" />
+              </svg>
+            </div>
+            <span class="text-xs font-bold text-emeraldBrand/80">04</span>
+          </div>
+          <h3 class="font-display text-lg font-semibold text-darkSlate mb-2.5">MarTech &amp; CRM Systems</h3>
+          <p class="text-sm text-mutedSlate leading-relaxed flex-1">
+            Structured lead pipelines, automated follow-up sequences, and clear conversion tracking dashboards connected end to end.
+          </p>
+        </div>
+
+        <!-- 05 -->
+        <div class="service-card h-full flex flex-col bg-white rounded-2xl border border-borderLight p-7 reveal">
+          <div class="flex items-center justify-between mb-5">
+            <div class="w-10 h-10 rounded-lg bg-softMint text-emeraldBrand flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+              </svg>
+            </div>
+            <span class="text-xs font-bold text-emeraldBrand/80">05</span>
+          </div>
+          <h3 class="font-display text-lg font-semibold text-darkSlate mb-2.5">360° Digital Marketing</h3>
+          <p class="text-sm text-mutedSlate leading-relaxed flex-1">
+            Performance-driven Meta and Google campaigns, search visibility, and social growth strategies built for real ROI.
+          </p>
+        </div>
+
+        <!-- 06 -->
+        <div class="service-card h-full flex flex-col bg-white rounded-2xl border border-borderLight p-7 reveal">
+          <div class="flex items-center justify-between mb-5">
+            <div class="w-10 h-10 rounded-lg bg-softMint text-emeraldBrand flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
+              </svg>
+            </div>
+            <span class="text-xs font-bold text-emeraldBrand/80">06</span>
+          </div>
+          <h3 class="font-display text-lg font-semibold text-darkSlate mb-2.5">Branding &amp; Visual Identity</h3>
+          <p class="text-sm text-mutedSlate leading-relaxed flex-1">
+            Refined brand direction, cohesive design systems, and standout creative assets that make your business instantly recognizable.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. 3-STEP INTERACTIVE APPROACH SWITCHER ==================== -->
+  <section id="approach" class="bg-softMint py-20 lg:py-24 border-y border-borderLight">
+    <div class="max-w-6xl mx-auto px-6 sm:px-8">
+      <!-- Centered Header -->
+      <div class="text-center max-w-2xl mx-auto mb-10 reveal">
+        <span class="text-xs font-semibold uppercase tracking-[0.16em] text-emeraldBrand">How We Work</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-darkSlate tracking-[-0.02em] mt-2.5">
+          A Calm, Structured Process
+        </h2>
+        <p class="text-base text-mutedSlate mt-3 leading-relaxed">
+          From clear architecture to automated execution and continuous growth.
+        </p>
+      </div>
+
+      <!-- 3-Step Pill Switcher -->
+      <div class="flex flex-wrap items-center justify-center gap-3 mb-10 reveal">
+        <button
+          type="button"
+          data-tab="discover"
+          class="tab-btn active px-5 py-2.5 rounded-full border border-borderLight text-sm font-medium text-darkSlate bg-white hover:border-emeraldBrand transition-colors"
+        >
+          01 Discover &amp; Architect
+        </button>
+        <button
+          type="button"
+          data-tab="build"
+          class="tab-btn px-5 py-2.5 rounded-full border border-borderLight text-sm font-medium text-darkSlate bg-white hover:border-emeraldBrand transition-colors"
+        >
+          02 Build &amp; Automate
+        </button>
+        <button
+          type="button"
+          data-tab="scale"
+          class="tab-btn px-5 py-2.5 rounded-full border border-borderLight text-sm font-medium text-darkSlate bg-white hover:border-emeraldBrand transition-colors"
+        >
+          03 Launch &amp; Scale
+        </button>
+      </div>
+
+      <!-- Dynamic Approach Panel -->
+      <div class="bg-white rounded-2xl border border-borderLight p-8 sm:p-10 reveal">
+        <div id="tab-content" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center panel-fade"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. DEDICATED INSTAGRAM CONNECT BAND ==================== -->
+  <section id="connect" class="bg-white py-16 lg:py-20">
+    <div class="max-w-6xl mx-auto px-6 sm:px-8 reveal">
+      <div class="bg-softMint rounded-2xl border border-borderLight p-8 sm:p-10 flex flex-col lg:flex-row items-center justify-between gap-8">
+        <div class="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-5">
+          <div class="w-14 h-14 rounded-2xl bg-emeraldBrand text-white flex items-center justify-center shrink-0">
+            <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+          </div>
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-[0.16em] text-emeraldBrand">Instagram Connect</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-darkSlate mt-1">
+              Follow @adgeniux
+            </h2>
+            <p class="text-sm sm:text-base text-mutedSlate mt-1.5 max-w-xl">
+              Explore our latest digital builds, AI automation breakdowns, visual branding work, and marketing insights directly on Instagram.
+            </p>
+          </div>
+        </div>
+
+        <a
+          href="https://www.instagram.com/adgeniux?hvrq=cDdyZTIwd2FldTVk&utm_source=qr"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-lg bg-emeraldBrand hover:bg-emeraldDark text-white text-sm font-semibold transition-colors whitespace-nowrap shrink-0"
+        >
+          Visit Instagram
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. DIRECT CONTACT & WHATSAPP INQUIRY CARD ==================== -->
+  <section id="contact" class="bg-softMint py-20 lg:py-24 border-t border-borderLight">
+    <div class="max-w-6xl mx-auto px-6 sm:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+
+        <!-- Left Column: Direct Actions -->
+        <div class="lg:col-span-5 flex flex-col items-start reveal">
+          <span class="text-xs font-semibold uppercase tracking-[0.16em] text-emeraldBrand">Direct Contact</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-darkSlate tracking-[-0.02em] mt-2.5 mb-4">
+            Let’s build your next growth system.
+          </h2>
+          <p class="text-base text-mutedSlate leading-relaxed mb-8">
+            Select the services you need and send your inquiry straight to our WhatsApp for a direct, prompt response.
+          </p>
+
+          <div class="w-full space-y-3.5">
+            <a
+              href="tel:+919346706254"
+              class="flex items-center justify-center sm:justify-start gap-3 w-full sm:w-auto px-6 py-3.5 rounded-lg bg-white border border-borderLight text-darkSlate hover:border-emeraldBrand text-sm font-semibold transition-colors"
+            >
+              <svg class="w-4 h-4 text-emeraldBrand" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+              </svg>
+              Call +91 93467 06254
+            </a>
+
+            <a
+              href="https://www.instagram.com/adgeniux?hvrq=cDdyZTIwd2FldTVk&utm_source=qr"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center justify-center sm:justify-start gap-3 w-full sm:w-auto px-6 py-3.5 rounded-lg bg-white border border-borderLight text-darkSlate hover:border-emeraldBrand text-sm font-semibold transition-colors"
+            >
+              <svg class="w-4 h-4 text-emeraldBrand" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+              </svg>
+              Instagram @adgeniux
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive White WhatsApp Inquiry Form -->
+        <div class="lg:col-span-7 reveal">
+          <form id="inquiry-form" class="bg-white rounded-2xl border border-borderLight p-7 sm:p-8 space-y-6">
+            <div>
+              <label class="block text-xs font-semibold text-darkSlate mb-2.5">Select Services Needed</label>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" data-service="Mobile & Web Apps" class="service-pill px-3.5 py-2 rounded-full border border-borderLight text-xs font-medium text-darkSlate bg-white hover:border-emeraldBrand transition-colors">
+                  Mobile &amp; Web Apps
+                </button>
+                <button type="button" data-service="AI Agents & Automation" class="service-pill selected px-3.5 py-2 rounded-full border border-borderLight text-xs font-medium text-darkSlate bg-white hover:border-emeraldBrand transition-colors">
+                  AI Agents &amp; Automation
+                </button>
+                <button type="button" data-service="High-Converting Websites" class="service-pill px-3.5 py-2 rounded-full border border-borderLight text-xs font-medium text-darkSlate bg-white hover:border-emeraldBrand transition-colors">
+                  High-Converting Websites
+                </button>
+                <button type="button" data-service="MarTech & CRM Systems" class="service-pill px-3.5 py-2 rounded-full border border-borderLight text-xs font-medium text-darkSlate bg-white hover:border-emeraldBrand transition-colors">
+                  MarTech &amp; CRM Systems
+                </button>
+                <button type="button" data-service="360° Digital Marketing" class="service-pill px-3.5 py-2 rounded-full border border-borderLight text-xs font-medium text-darkSlate bg-white hover:border-emeraldBrand transition-colors">
+                  360° Digital Marketing
+                </button>
+                <button type="button" data-service="Branding & Visual Identity" class="service-pill px-3.5 py-2 rounded-full border border-borderLight text-xs font-medium text-darkSlate bg-white hover:border-emeraldBrand transition-colors">
+                  Branding &amp; Visual Identity
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="name" class="block text-xs font-semibold text-darkSlate mb-1.5">Your Name *</label>
+                <input
+                  id="name"
+                  type="text"
+                  required
+                  placeholder="Enter your name"
+                  class="w-full px-4 py-3 rounded-lg border border-borderLight text-sm text-darkSlate focus:outline-none focus:border-emeraldBrand transition-colors"
+                />
+              </div>
+              <div>
+                <label for="business" class="block text-xs font-semibold text-darkSlate mb-1.5">Business / Brand</label>
+                <input
+                  id="business"
+                  type="text"
+                  placeholder="Your business name"
+                  class="w-full px-4 py-3 rounded-lg border border-borderLight text-sm text-darkSlate focus:outline-none focus:border-emeraldBrand transition-colors"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for="message" class="block text-xs font-semibold text-darkSlate mb-1.5">Project Brief (Optional)</label>
+              <textarea
+                id="message"
+                rows="3"
+                placeholder="Share a quick note about your goals..."
+                class="w-full px-4 py-3 rounded-lg border border-borderLight text-sm text-darkSlate focus:outline-none focus:border-emeraldBrand transition-colors resize-none"
+              ></textarea>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full py-3.5 rounded-lg bg-emeraldBrand hover:bg-emeraldDark text-white text-sm font-semibold transition-colors flex items-center justify-center gap-2"
+            >
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.01c-.24.68-1.42 1.31-1.95 1.39-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.93-4.37-.14-.19-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1.01-2.41.26-.29.58-.36.77-.36.19 0 .38 0 .55.01.18.01.42-.07.65.49.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.41.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/>
+              </svg>
+              Send on WhatsApp
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. FOOTER ==================== -->
+  <footer class="bg-emeraldBrand text-white py-10 border-t border-white/15">
+    <div class="max-w-6xl mx-auto px-6 sm:px-8 flex flex-col lg:flex-row items-center justify-between gap-6">
+      <!-- Exact Hosted Logo -->
+      <div class="flex flex-col sm:flex-row items-center gap-4">
+        <a href="#hero" aria-label="AdGeniux Home">
+          <div class="logo-frame">
+            <img
+              src="https://i.postimg.cc/zBY4FS2z/5C517E57-BBB8-4FEA-A9E0-8881369E08BE-photo-8F6BC992-F352-4822-9A28-6FE8B11D58C9.jpg"
+              alt="AdGeniux"
+            />
+          </div>
+        </a>
+        <span class="text-xs text-white/80 whitespace-nowrap">Automation • Growth Tech</span>
+      </div>
+
+      <!-- Instagram & WhatsApp Links -->
+      <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-white/90">
+        <a
+          href="https://www.instagram.com/adgeniux?hvrq=cDdyZTIwd2FldTVk&utm_source=qr"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover:text-white inline-flex items-center gap-1.5 transition-colors"
+        >
+          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+          Instagram
+        </a>
+        <a
+          href="https://wa.me/919346706254?text=Hi%20AdGeniux%2C%20I%20would%20like%20to%20discuss%20a%20project."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover:text-white font-semibold transition-colors"
+        >
+          WhatsApp: +91 93467 06254
+        </a>
+      </div>
+
+      <!-- Copyright -->
+      <div class="text-xs text-white/75 whitespace-nowrap">
+        © 2026 AdGeniux. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== SCRIPTS ==================== -->
+  <script>
+    // 1. Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // 2. Smooth Scroll-Reveal via IntersectionObserver
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // 3. Hero Interactive Mini-Preview Card
+    const previewData = {
+      ai: [
+        { title: 'WhatsApp AI Agent', meta: 'Instant 24/7 replies & qualification', badge: 'Live' },
+        { title: 'Automated Follow-Ups', meta: 'Smart reminders that recover leads', badge: 'Active' },
+        { title: 'Booking & Routing', meta: 'Zero manual inbox sorting', badge: 'Running' }
+      ],
+      funnel: [
+        { title: 'Meta & Google Ads', meta: 'High-intent audience capture', badge: 'Scaling' },
+        { title: 'Conversion Landing Pages', meta: 'Mobile-first speed & trust', badge: 'Optimized' },
+        { title: 'Direct Enquiry Flow', meta: 'Clicks converted to WhatsApp chats', badge: 'Live' }
+      ],
+      martech: [
+        { title: 'CRM Pipeline Sync', meta: 'All leads organized in one place', badge: 'Synced' },
+        { title: 'Analytics & Attribution', meta: 'Clear campaign ROI visibility', badge: 'Connected' },
+        { title: 'Ongoing Tech Care', meta: 'Updates & performance monitoring', badge: 'Managed' }
+      ]
+    };
+
+    const previewPanel = document.getElementById('preview-panel');
+    function renderPreview(key) {
+      previewPanel.classList.remove('panel-fade');
+      void previewPanel.offsetWidth;
+      previewPanel.classList.add('panel-fade');
+
+      previewPanel.innerHTML = previewData[key].map(item => `
+        <div class="bg-softMint rounded-xl border border-borderLight px-4 py-3.5 flex items-center justify-between gap-4">
+          <div>
+            <div class="text-sm font-semibold text-darkSlate">${item.title}</div>
+            <div class="text-xs text-mutedSlate mt-0.5">${item.meta}</div>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-white border border-borderLight text-[11px] font-semibold text-emeraldBrand whitespace-nowrap">
+            ${item.badge}
+          </span>
+        </div>
+      `).join('');
+    }
+    renderPreview('ai');
+
+    document.querySelectorAll('.preview-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.preview-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderPreview(btn.dataset.preview);
+      });
+    });
+
+    // 4. 3-Step Interactive Approach Switcher
+    const tabData = {
+      discover: {
+        label: '01 Discover & Architect',
+        title: 'Clarity before code or ad spend.',
+        desc: 'We audit your current digital footprint, sharpen your brand positioning, and design a lean, cohesive roadmap for growth.',
+        deliverables: [
+          'Digital funnel & workflow audit',
+          'Brand direction & visual clarity',
+          'App, web & automation blueprint',
+          'Defined execution milestones'
+        ],
+        rhythm: 'Week 1',
+        impact: 'Clear technical and marketing alignment with zero wasted effort.'
+      },
+      build: {
+        label: '02 Build & Automate',
+        title: 'Smart systems engineered to convert.',
+        desc: 'We build your custom website or app, connect your CRM, and deploy AI WhatsApp workflows so every lead is answered instantly.',
+        deliverables: [
+          'Mobile & web app or site build',
+          'AI agents & WhatsApp automation',
+          'MarTech & CRM integration',
+          'End-to-end testing & QA'
+        ],
+        rhythm: 'Weeks 2–4',
+        impact: 'Automated daily operations and faster customer response times.'
+      },
+      scale: {
+        label: '03 Launch & Scale',
+        title: 'Predictable growth with ongoing care.',
+        desc: 'We launch data-backed 360° marketing campaigns, refine conversion performance, and manage your digital infrastructure directly.',
+        deliverables: [
+          '360° Meta & Google Ads execution',
+          'Social content & creative iteration',
+          'Live conversion & ROI optimization',
+          'Dedicated technical management'
+        ],
+        rhythm: 'Ongoing',
+        impact: 'Consistent customer enquiries backed by reliable technical stability.'
+      }
+    };
+
+    const tabContentEl = document.getElementById('tab-content');
+    function renderTab(key) {
+      const data = tabData[key];
+      tabContentEl.classList.remove('panel-fade');
+      void tabContentEl.offsetWidth;
+      tabContentEl.classList.add('panel-fade');
+
+      tabContentEl.innerHTML = `
+        <div class="lg:col-span-7 flex flex-col gap-5">
+          <span class="inline-flex w-fit px-3 py-1 rounded-full bg-softMint text-emeraldBrand text-xs font-semibold">
+            ${data.label}
+          </span>
+          <h3 class="font-display text-2xl sm:text-3xl font-bold text-darkSlate leading-snug">
+            ${data.title}
+          </h3>
+          <p class="text-sm sm:text-base text-mutedSlate leading-relaxed">
+            ${data.desc}
+          </p>
+          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            ${data.deliverables.map(item => `
+              <li class="flex items-start gap-2.5 text-sm text-darkSlate">
+                <svg class="w-4 h-4 text-emeraldBrand mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                <span>${item}</span>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+        <div class="lg:col-span-5">
+          <div class="bg-softMint rounded-xl border border-borderLight p-7 flex flex-col items-start">
+            <span class="text-xs font-semibold uppercase tracking-wider text-mutedSlate mb-2">Timeline</span>
+            <div class="font-display text-3xl sm:text-4xl font-bold text-emeraldBrand mb-2">${data.rhythm}</div>
+            <p class="text-sm text-mutedSlate leading-relaxed mb-6">${data.impact}</p>
+            <a href="#contact" class="inline-flex items-center justify-center w-full sm:w-auto px-5 py-2.5 rounded-lg bg-emeraldBrand hover:bg-emeraldDark text-white text-xs font-semibold transition-colors">
+              Start This Stage
+            </a>
+          </div>
+        </div>
+      `;
+    }
+    renderTab('discover');
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderTab(btn.dataset.tab);
+      });
+    });
+
+    // 5. Toggleable Service Pills
+    document.querySelectorAll('.service-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        pill.classList.toggle('selected');
+      });
+    });
+
+    // 6. Direct WhatsApp Inquiry Submission
+    document.getElementById('inquiry-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const business = document.getElementById('business').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const selected = Array.from(document.querySelectorAll('.service-pill.selected'))
+        .map(p => p.dataset.service);
+
+      let text = `Hi AdGeniux! My name is ${name}`;
+      if (business) text += ` (${business})`;
+      text += `.`;
+      if (selected.length > 0) {
+        text += `\nServices Needed: ${selected.join(', ')}`;
+      }
+      if (message) {
+        text += `\nBrief: ${message}`;
+      }
+
+      window.open(`https://wa.me/919346706254?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+    });
+  </script>
+</body>
+</html>
