@@ -55,11 +55,6 @@ nav a{opacity:.85}nav a:hover{opacity:1}
 .hero-meta span{font-size:13px;text-transform:uppercase;letter-spacing:.14em;color:rgba(255,255,255,.75);font-weight:700}
 @media(max-width:700px){.hero-meta{flex-direction:column}.hero-meta div{border-right:0;border-bottom:1px solid rgba(255,255,255,.28);margin-right:0;padding:18px 0}.hero-meta div:last-child{border-bottom:0}}
 
-/* ---------- marquee ---------- */
-.marquee{background:var(--green-ink);color:#fff;overflow:hidden;padding:18px 0}
-.marquee-track{display:flex;gap:48px;width:max-content;animation:scroll 30s linear infinite;font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:14px;white-space:nowrap}
-@keyframes scroll{to{transform:translateX(-50%)}}
-
 /* ---------- sections ---------- */
 section{padding:clamp(80px,11vw,140px) clamp(20px,4vw,56px)}
 .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap;margin-bottom:clamp(44px,6vw,72px)}
@@ -118,7 +113,7 @@ footer{background:var(--green-ink);color:#fff;padding:70px clamp(20px,4vw,56px) 
 .foot-bottom{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:28px;font-size:13.5px;color:rgba(255,255,255,.7)}
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
 .reveal.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.marquee-track{animation:none}}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -150,9 +145,7 @@ footer{background:var(--green-ink);color:#fff;padding:70px clamp(20px,4vw,56px) 
     </div>
   </div>
 
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track" id="marquee"></div>
-  </div>
+  
 
   <section class="manifesto reveal">
     <div class="eyebrow" style="color:var(--green)">Why AdGeniux</div>
@@ -281,9 +274,6 @@ footer{background:var(--green-ink);color:#fff;padding:70px clamp(20px,4vw,56px) 
 <script>
 const header=document.getElementById('header');
 addEventListener('scroll',()=>header.classList.toggle('scrolled',scrollY>40),{passive:true});
-const items=['AI Agents','WhatsApp Automation','Meta Ads','Google Ads','Local SEO','Websites','Apps','Branding','Reviews','Follow-ups','CRM','Growth'];
-const track=document.getElementById('marquee');
-track.innerHTML=[...items,...items].map(t=>`<span>${t} ✦</span>`).join('');
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script>
